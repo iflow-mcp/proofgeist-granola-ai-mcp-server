@@ -1,13 +1,13 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
 
 [project]
-name = "granola-mcp-server"
+name = "iflow-mcp_proofgeist-granola-ai-mcp-server"
 version = "0.1.0"
 description = "MCP server for Granola.ai meeting intelligence"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
     "mcp>=1.0.0",
     "pydantic>=2.0.0",
@@ -15,4 +15,8 @@ dependencies = [
 ]
 
 [project.scripts]
-granola-mcp-server = "granola_mcp_server.server:main"
+iflow-mcp_proofgeist-granola-ai-mcp-server = "granola_mcp_server.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["granola_mcp_server*"]
